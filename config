@@ -9,12 +9,12 @@
 #
 # Please see http://i3wm.org/docs/userguide.html for a complete reference!
 
-set $mod Mod4
-set $alt Mod1
+set $mod Mod1
+set $alt Mod4
 
 # Font for window titles. Will also be used by the bar unless a different font
 # is used in the bar {} block below.
-font pango:System San Francisco Display 13, FontAwesome 12
+font pango:System San Francisco Display 13, FontAwesome 18
 
 # This font is widely installed, provides lots of unicode glyphs, right-to-left
 # text rendering and scalability on retina/hidpi displays (thanks to pango).
@@ -31,7 +31,7 @@ font pango:System San Francisco Display 13, FontAwesome 12
 floating_modifier $mod
 
 # start a terminal
-bindsym $mod+Return exec i3-sensible-terminal
+#bindsym $mod+Return exec i3-sensible-terminal
 
 # kill focused window
 bindsym $mod+Shift+q kill
@@ -42,7 +42,7 @@ bindsym $mod+Shift+q kill
 # shipping a .desktop file. It is a wrapper around dmenu, so you need that
 # installed.
 # bindsym $mod+d exec --no-startup-id i3-dmenu-desktop
-bindsym $mod+d exec --no-startup-id "rofi -combi-modi window,run,ssh -show combi -modi combi -bg '#232323' -fg '#FDF6E3' -kb-row-up 'Up,Control+p,Shift+Tab,Control+j' -kb-row-down 'Down,Control+n,Control+k' -kb-accept-entry 'Control+m,Return,KP_Enter' -run-list-command '. ~/scripts/alias.sh' -run-command '/bin/bash -i -c '{cmd}'' -rnow " 
+#bindsym $mod+d exec --no-startup-id "rofi -combi-modi window,run,ssh -show combi -modi combi -bg '#232323' -fg '#FDF6E3' -kb-row-up 'Up,Control+p,Shift+Tab,Control+j' -kb-row-down 'Down,Control+n,Control+k' -kb-accept-entry 'Control+m,Return,KP_Enter' -run-list-command '. ~/scripts/alias.sh' -run-command '/bin/bash -i -c '{cmd}'' -rnow " 
 
 # change focus
 bindsym $mod+j focus left
@@ -94,21 +94,21 @@ bindsym $mod+a focus parent
 # focus the child container
 #bindsym $mod+d focus child
 
-set $workspace1 "1: "
-set $workspace2 "2: "
-set $workspace3 "3: "
-set $workspace4 "4: "
-set $workspace5 "5: "
-set $workspace6 "6: "
-set $workspace7 "7: "
-set $workspace8 "8: "
-set $workspace9 "9:$"
-set $workspace10 "10: Docker"
+set $workspace1 "1"
+set $workspace2 "2"
+set $workspace3 "3"
+set $workspace4 "4"
+set $workspace5 "5"
+set $workspace6 "6"
+set $workspace7 "7"
+set $workspace8 "8"
+set $workspace9 "9"
+set $workspace10 "10"
 
-workspace $workspace2 output DP-1
-workspace $workspace4 output DP-1
-workspace $workspace6 output DP-1
-workspace $workspace9 output DP-1
+workspace $workspace2 output eDP-1
+workspace $workspace4 output eDP-1
+workspace $workspace6 output eDP-1
+workspace $workspace9 output eDP-1
 
 # switch to workspace
 bindsym $mod+1 workspace $workspace1 
@@ -185,47 +185,47 @@ exec_always feh --bg-scale $HOME/.i3/wallpaper.jpg
 # VPN
 #bindsym $mod+c exec "nmcli con up id vpn.ediweb.ru passwd-file /home/sah4ez/edisoft/cert_vpn/secret"
 #bindsym $mod+$alt+c exec "nmcli con down vpn.ediweb.ru"
-bindsym $mod+c exec "nmcli con up id akozlenkov"
-bindsym $mod+$alt+c exec "nmcli con down akozlenkov"
-bindsym $mod+p exec "nmcli con up id OpenWrt"
-bindsym $mod+$alt+p exec "nmcli con down OpenWrt"
+#bindsym $mod+c exec "nmcli con up id akozlenkov"
+#bindsym $mod+$alt+c exec "nmcli con down akozlenkov"
+#bindsym $mod+p exec "nmcli con up id OpenWrt"
+#bindsym $mod+$alt+p exec "nmcli con down OpenWrt"
 
 # Starting app
-exec --no-startup-id firefox
-exec --no-startup-id skype
-exec --no-startup-id yakyak
-exec --no-startup-id telegram
-exec --no-startup-id slack
+# exec --no-startup-id firefox
+# exec --no-startup-id skype
+# exec --no-startup-id yakyak
+# exec --no-startup-id telegram
+# exec --no-startup-id slack
 exec --no-startup-id dunst -config $HOME/.i3/dunstrc
 #exec --no-startup-id $HOME/.opt/idea-IU/bin/idea.sh
-exec --no-startup-id thunderbird
-exec gnome-terminal
-exec "i3-msg workspace '5: '; exec gnome-terminal -e $HOME/.i3/monitoring.sh;"
+#exec --no-startup-id thunderbird
+#exec gnome-terminal
+#exec "i3-msg workspace '5: '; exec gnome-terminal -e $HOME/.i3/monitoring.sh;"
 #exec "i3-msg workspace '10: Docker'; exec gnome-terminal -e $HOME/.i3/docker-tools.sh;"
-exec "exec gnome-terminal -e $HOME/.i3/docker-tools.sh;"
+#exec "exec gnome-terminal -e $HOME/.i3/docker-tools.sh;"
 
 ## Wifi
-exec --no-startup-id "/sbin/wpa_supplicant -B -iwlx503eaa362dee -c /etc/wpa_supplicant.conf"
-exec --no-startup-id "/sbin/dhclient wlx503eaa362dee"
+# exec --no-startup-id "/sbin/wpa_supplicant -B -iwlx503eaa362dee -c /etc/wpa_supplicant.conf"
+#exec --no-startup-id "/sbin/dhclient wlx503eaa362dee"
 
 
 # Assign
-assign [class="Firefox"] $workspace2
-assign [class="Tor Browser"] $workspace2
-assign [class="jetbrains-idea"] $workspace3
-assign [class="skype|Skype"] $workspace4
-assign [class="slack|Slack"] $workspace4
-assign [class="yakyak"] $workspace4
-assign [class="telegram|TelegramDesktop"] $workspace4
-assign [class="Thunderbird"] $workspace6
-assign [class="info.exe"] $workspace9
+# assign [class="Firefox"] $workspace2
+# assign [class="Tor Browser"] $workspace2
+# assign [class="jetbrains-idea"] $workspace3
+# assign [class="skype|Skype"] $workspace4
+# assign [class="slack|Slack"] $workspace4
+# assign [class="yakyak"] $workspace4
+# assign [class="telegram|TelegramDesktop"] $workspace4
+# assign [class="Thunderbird"] $workspace6
+# assign [class="info.exe"] $workspace9
 
 # Floating window
-for_window [class="skype"] floating enable
+# for_window [class="skype"] floating enable
 #for_window [class="yakyak"] floating enable
 
 # Volume
-bindsym $mod+m exec "pavucontrol"
+# bindsym $mod+m exec "pavucontrol"
 
 # Lock
 bindsym $mod+l exec "i3lock -i ~/.i3/wallpaper.png -p default -n"
@@ -235,7 +235,7 @@ bindsym $alt+Tab workspace next
 bindsym $alt+Shift+Tab workspace prev
 
 # Navigator
-bindsym $mod+n exec "nautilus --no-desktop"
+#bindsym $mod+n exec "nautilus --no-desktop"
 
 # Changing language Alt+Shift_L
 #bindcode $alt+50 exec "/home/sah4ez/.i3/change_keyboard_layout.sh"
@@ -245,8 +245,8 @@ bindsym --release Caps_Lock exec "$HOME/.i3/change_keyboard_layout.sh"
 bindsym --release Caps_Lock+r exec "echo 'en' > $HOME/.i3/active_keyboard_layout"
 
 # Screen-Shot
-bindsym Print exec "gnome-screenshot --area --file=$HOME/screenshots/screen_$(date '+%d_%m_%Y-%H_%M_%s').png"
-bindsym Shift+Print exec "gnome-screenshot --file=$HOME/screenshots/screen_$(date '+%d_%m_%Y-%H_%M_%s').png && els"
+#bindsym Print exec "gnome-screenshot --area --file=$HOME/screenshots/screen_$(date '+%d_%m_%Y-%H_%M_%s').png"
+#bindsym Shift+Print exec "gnome-screenshot --file=$HOME/screenshots/screen_$(date '+%d_%m_%Y-%H_%M_%s').png && els"
 #bindsym Print exec "nautilus --no-desktop"
 
 # VOLUM 0 - back; 1 - front
@@ -255,15 +255,15 @@ bindsym Shift+Print exec "gnome-screenshot --file=$HOME/screenshots/screen_$(dat
 #bindcode $mod+Shift+21 exec --no-startup-id "pactl -- set-sink-volume 0 +5% & pactl -- set-sink-volume 1 +5% & pactl -- set-sink-volume 3 +5% & pactl -- set-sink-volume 88 +5%"
 #bindcode $mod+Shift+20 exec --no-startup-id "pactl -- set-sink-volume 0 -5% & pactl -- set-sink-volume 1 -5% & pactl -- set-sink-volume 3 -5% & pactl -- set-sink-volume 88 -5%"
 #bindsym $mod+Shift+m exec --no-startup-id "pactl -- set-sink-mute 0 toggle & pactl -- set-sink-mute 1 toggle & pactl -- set-sink-mute 3 toggle & pactl -- set-sink-mute 88 toggle"
-bindcode $mod+21 exec --no-startup-id "amixer -q sset Master 1%+"
-bindcode $mod+20 exec --no-startup-id "amixer -q sset Master 1%-"
-bindcode $mod+Shift+21 exec --no-startup-id "amixer -q sset Master 5%+"
-bindcode $mod+Shift+20 exec --no-startup-id "amixer -q sset Master 5%-"
-bindsym $mod+Shift+m exec --no-startup-id "amixer -D pulse set Master 1+ toggle"
-
-bindsym $mod+q exec --no-startup-id "WINEPREFIX=$HOME/.wine32 wine $HOME/.wine32/drive_c/ATON/QUIK/info.exe"
+# bindcode $mod+21 exec --no-startup-id "amixer -q sset Master 1%+"
+# bindcode $mod+20 exec --no-startup-id "amixer -q sset Master 1%-"
+# bindcode $mod+Shift+21 exec --no-startup-id "amixer -q sset Master 5%+"
+# bindcode $mod+Shift+20 exec --no-startup-id "amixer -q sset Master 5%-"
+# bindsym $mod+Shift+m exec --no-startup-id "amixer -D pulse set Master 1+ toggle"
+# 
+# bindsym $mod+q exec --no-startup-id "WINEPREFIX=$HOME/.wine32 wine $HOME/.wine32/drive_c/ATON/QUIK/info.exe"
 
 # Multi monitors
-force-xinerama yes
-bindsym $mod+u move workspace to output left
-bindsym $mod+o move workspace to output right
+#force-xinerama yes
+#bindsym $mod+u move workspace to output left
+#bindsym $mod+o move workspace to output right
