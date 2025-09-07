@@ -1,7 +1,7 @@
 #!/bin/bash
 LANG=en_EN.UTF-8
 level=$(~/.i3/check_wifi.sh)
-case $level in 
+case $level in
     "▁▃▅▇")
         echo "#00ff00"
         ;;
@@ -21,4 +21,3 @@ case $level in
         echo "#321321"
         ;;
 esac
-
